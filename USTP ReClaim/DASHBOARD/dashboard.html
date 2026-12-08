@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Dashboard - USTP ReClaim</title>
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <div id="dashboard-view">
+        <header class="dashboard-header">
+            <h1 id="dashboard-title">Dashboard</h1>
+            <div class="header-user">
+                <span>Welcome, <span id="user-email"></span></span>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </header>
+        
+        <!-- STUDENT VIEW -->
+        <div id="student-dashboard" style="display: none;">
+            
+            <!-- STUDENT HOME VIEW -->
+            <div id="student-home-view">
+                <!-- Main Menu Grid -->
+                <div id="student-menu" class="dashboard-menu-grid">
+                    <div class="menu-card" onclick="showStudentSection('section-report')">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <h3>Report an Item</h3>
+                    </div>
+                    <div class="menu-card" onclick="showStudentSection('section-my-reports')">
+                        <i class="fa-solid fa-folder-open"></i>
+                        <h3>My Reports</h3>
+                    </div>
+                </div>
+
+                <!-- Public Lost Items -->
+                <section class="dashboard-card" style="margin-top: 20px;">
+                    <h2>Public Lost Items</h2>
+                    <p style="font-size:12px; color:#666;">Items reported lost by other students.</p>
+                    <ul id="student-public-lost-list" class="item-list"></ul>
+                </section>
+            </div>
+
+            <!-- CONTENT SECTIONS CONTAINER -->
+            <div id="student-sections" style="display: none;">
+                <button class="back-btn" onclick="showStudentMenu()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Menu
+                </button>
+
+                <!-- Section: Report -->
+                <section id="section-report" class="dashboard-card" style="display: none; max-width: 600px; margin: 0 auto;">
+                    <h2>Report an Item</h2>
+                    <form id="report-student-form" class="dash-form">
+                        <div class="form-group">
+                            <label>What are you reporting?</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="report-type" value="lost" checked>I Lost Something</label>
+                                <label><input type="radio" name="report-type" value="found">I Found Something</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Item Name</label>
+                            <input type="text" id="student-item-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="student-item-category" required>
+                                <option value="">-- Select --</option>
+                                <option value="Electronic">Electronic</option>
+                                <option value="Document">Document</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Description (Details/Serial No/Color)</label>
+                            <textarea id="student-item-desc" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Date and Time</label>
+                            <input type="datetime-local" id="student-item-datetime" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="student-item-location" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Photo (Optional)</label>
+                            <input type="file" id="student-item-photo" accept="image/*">
+                            <!-- Image Preview Container -->
+                            <img id="image-preview" src="" alt="Photo Preview" style="display:none; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                        </div>
+                        <button type="submit" class="green">Submit Report</button>
+                    </form>
+                </section>
+                
+                <!-- Section: My Reports -->
+                <section id="section-my-reports" class="dashboard-card" style="display: none;">
+                    <h2>My Reports</h2>
+                    <ul id="student-reported-list" class="item-list"></ul>
+                </section>
+            </div>
+        </div>
+        
+        <!-- ADMIN VIEW (UPDATED LAYOUT) -->
+        <div id="admin-dashboard" style="display: none;">
+            
+            <!-- ADMIN HOME VIEW -->
+            <div id="admin-home-view">
+                <!-- Admin Main Menu -->
+                <div id="admin-menu" class="dashboard-menu-grid">
+                    <div class="menu-card" onclick="showAdminSection('section-admin-lost')">
+                        <i class="fa-solid fa-file-circle-question"></i>
+                        <h3>Review Lost Reports</h3>
+                        <p style="font-size:12px; color:#777; margin-top:5px;">Lost List</p>
+                    </div>
+                    <div class="menu-card" onclick="showAdminSection('section-admin-found')">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                        <h3>Review Found Reports</h3>
+                        <p style="font-size:12px; color:#777; margin-top:5px;">Found List</p>
+                    </div>
+                    <div class="menu-card" onclick="showAdminSection('section-admin-public')">
+                        <i class="fa-solid fa-globe"></i>
+                        <h3>Manage Public Items</h3>
+                        <p style="font-size:12px; color:#777; margin-top:5px;">Live Database</p>
+                    </div>
+                    <div class="menu-card" onclick="showAdminSection('section-admin-resolved')">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <h3>Resolved History</h3>
+                        <p style="font-size:12px; color:#777; margin-top:5px;">Archives</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ADMIN SECTIONS CONTAINER -->
+            <div id="admin-sections" style="display: none;">
+                <button class="back-btn" onclick="showAdminMenu()">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Menu
+                </button>
+
+                <!-- STEP 1: REVIEW LOST REPORTS -->
+                <section id="section-admin-lost" class="dashboard-card" style="display: none;">
+                    <h2>Review Lost Reports</h2>
+                    <p style="font-size:12px; color:#666; margin-bottom:10px;">Approve new lost item reports.</p>
+                    <ul id="admin-pending-list" class="item-list"></ul>
+                </section>
+
+                <!-- STEP 2 & 3: REVIEW FOUND REPORTS -->
+                <section id="section-admin-found" class="dashboard-card" style="display: none;">
+                    <h2>Review Found Reports</h2>
+                    <p style="font-size:12px; color:#666; margin-bottom:10px;">Review items found by students and check for matches.</p>
+                    <ul id="admin-pending-found-list" class="item-list"></ul>
+                </section>
+
+                <!-- MANAGE PUBLIC ITEMS (NEW SECTION) -->
+                <section id="section-admin-public" class="dashboard-card" style="display: none;">
+                    <h2>Manage Public Lost Items</h2>
+                    <p style="font-size:12px; color:#666; margin-bottom:10px;">All currently active lost items visible to students.</p>
+                    <ul id="admin-public-list" class="item-list"></ul>
+                </section>
+
+                <!-- RESOLVED HISTORY (NEW SECTION) -->
+                <section id="section-admin-resolved" class="dashboard-card" style="display: none;">
+                    <h2>Resolved / Returned Items</h2>
+                    <p style="font-size:12px; color:#666; margin-bottom:10px;">History of successfully returned items.</p>
+                    <ul id="admin-returned-list" class="item-list"></ul>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN: VERIFICATION MODAL (STEP 4) WITH IMAGE COMPARISON -->
+    <div id="verify-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 style="color:#155724;"><i class="fa-solid fa-check-circle"></i>Verify Owner</h2>
+            <p class="hint">You are about to mark an item as <strong>Returned</strong>. Please visually verify the item images.</p>
+            
+            <form id="verify-form" class="dash-form">
+                <input type="hidden" id="verify-found-id">
+                <input type="hidden" id="verify-lost-id">
+                
+                <!-- NEW: Image Comparison Grid -->
+                <div style="display:flex; gap:15px; margin-bottom:15px; background:#f0f2f5; padding:15px; border-radius:8px;">
+                    <div style="flex:1; text-align:center;">
+                        <p style="font-size:11px; font-weight:bold; color:#0c1480; margin-bottom:5px;">Finder's Upload (Found Item)</p>
+                        <div style="height:120px; background:white; display:flex; align-items:center; justify-content:center; border:1px solid #ddd; border-radius:4px; overflow:hidden;">
+                            <!-- Enable Zoom on Verify Image -->
+                            <img id="verify-found-img" src="" style="width:100%; height:100%; object-fit:contain; display:none; cursor: zoom-in;" onclick="openImageModal(this.src)">
+                            <span id="verify-found-noimg" style="font-size:11px; color:#999;">No Photo</span>
+                        </div>
+                        <p id="verify-found-name" style="font-size:12px; font-weight:600; margin-top:5px;"></p>
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <p style="font-size:11px; font-weight:bold; color:#0c1480; margin-bottom:5px;">Owner's Upload (Lost Item)</p>
+                        <div style="height:120px; background:white; display:flex; align-items:center; justify-content:center; border:1px solid #ddd; border-radius:4px; overflow:hidden;">
+                            <!-- Enable Zoom on Verify Image -->
+                            <img id="verify-lost-img" src="" style="width:100%; height:100%; object-fit:contain; display:none; cursor: zoom-in;" onclick="openImageModal(this.src)">
+                            <span id="verify-lost-noimg" style="font-size:11px; color:#999;">No Photo</span>
+                        </div>
+                        <p id="verify-lost-name" style="font-size:12px; font-weight:600; margin-top:5px;"></p>
+                        <p id="verify-owner-name" style="font-size:11px; color:#666;"></p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Proof Provided (Required)</label>
+                    <select id="verify-proof-type" required>
+                        <option value="">-- Select Proof Type --</option>
+                        <option value="ID Card">Student ID Card</option>
+                        <option value="Lock Screen">Phone Lock Screen/Password</option>
+                        <option value="Serial Number">Serial Number Match</option>
+                        <option value="Description">Specific Description Match</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Admin Notes</label>
+                    <textarea id="verify-notes" placeholder="E.g., Verified ID number 2025..." required></textarea>
+                </div>
+                
+                <button type="submit" class="green">Confirm & Mark Returned</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- STUDENT: CLAIM MODAL (I FOUND THIS) -->
+    <div id="claim-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal close-claim-modal">&times;</span>
+            <h2 id="claim-modal-title">I Found This Item!</h2>
+            <p class="hint" id="claim-modal-desc">Please provide details so the Admin can verify your find.</p>
+            <form id="claim-form" class="dash-form">
+                <input type="hidden" id="claim-item-id">
+                <input type="hidden" id="claim-type"> <!-- NEW: To distinguish Lost vs Found Claim -->
+                
+                <div class="form-group">
+                    <label id="claim-text-label">How/Where did you find it?</label>
+                    <textarea id="claim-proof-desc" required placeholder="Details..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Proof Photo (Required)</label>
+                    <input type="file" id="claim-proof-photo" accept="image/*" required>
+                    <!-- NEW: Claim Image Preview Container -->
+                    <img id="claim-image-preview" src="" alt="Proof Preview" style="display:none; max-width: 100%; margin-top: 10px; border-radius: 8px; border: 1px solid #ddd;">
+                </div>
+                <button type="submit" class="green">Submit to Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- FINDER VERIFICATION MODAL (NEW) -->
+    <div id="finder-verify-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal close-finder-modal">&times;</span>
+            <h2 style="color:#0c1480;"><i class="fa-solid fa-bell"></i> Owner Claim!</h2>
+            <p class="hint">The owner has claimed this item. Please review their proof.</p>
+            
+            <div id="finder-verify-content" class="dash-form">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MATCH REVIEW MODAL (NEW) -->
+    <div id="match-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal close-match-modal">&times;</span>
+            <h2 style="color:#0c1480;">Review Matches</h2>
+            <div id="match-modal-content">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- DELETE CONFIRMATION MODAL (NEW) -->
+    <div id="delete-modal" class="modal">
+        <div class="modal-content" style="max-width: 400px; text-align: center;">
+            <span class="close-modal close-delete-modal">&times;</span>
+            <i class="fa-solid fa-triangle-exclamation" style="font-size: 40px; color: #dc3545; margin-bottom: 15px;"></i>
+            <h3>Confirm Deletion</h3>
+            <p style="margin-bottom: 20px;">Are you sure you want to remove this record? This action cannot be undone.</p>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button id="confirm-delete-btn" class="btn-reject" style="width: auto;">Yes, Remove</button>
+                <button class="close-delete-modal" style="background: #ccc; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- IMAGE VIEWER MODAL (NEW) -->
+    <div id="image-modal" class="modal" onclick="closeImageModal()">
+        <span class="close-modal" style="color:white; position:absolute; top:20px; right:30px; font-size:40px;">&times;</span>
+        <div class="modal-content-img">
+            <img id="enlarged-photo" src="" alt="Enlarged Item">
+        </div>
+    </div>
+    <script src="dashboard-script.js"></script>
+</body>
+</html>

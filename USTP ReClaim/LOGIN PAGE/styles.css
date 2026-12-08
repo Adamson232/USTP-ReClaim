@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Montserrat", sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: url('https://scontent.fcgy1-1.fna.fbcdn.net/v/t1.6435-9/79983047_10217270974467830_6274665168953671680_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=2285d6&_nc_eui2=AeEIndzxoxPZBEL1K2QotMPsDuNI2aALe24O40jZoAt7bmzLHfJmCy7Ex5vEpfzNOFfrFJa6zuYBuyE4eoS9lVZL&_nc_ohc=-lkicgUZeEMQ7kNvwGIJQFc&_nc_oc=Adnxl0UJfc_O1brfKrKoC95RklmE5aw6dlgr2_QGZ9QrtC6t5XDro6ZPTybbD6LrAFQ&_nc_zt=23&_nc_ht=scontent.fcgy1-1.fna&_nc_gid=BDcNBNnCKR9GJPVDHns-sA&oh=00_AfgVCzWEIfbWZQ7HN1Xc8z7CuBml92to9FFwYXW2ZpU6CA&oe=6941953B');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.35);
+            position: relative;
+            overflow: hidden;
+            width: 768px;
+            max-width: 100%;
+            min-height: 480px;
+        }
+
+        .container p {
+            font-size: 14px;
+            line-height: 20px;
+            letter-spacing: 0.3px;
+            margin: 20px 0;
+        }
+
+        .container span {
+            font-size: 14px;
+        }
+
+        .container button {
+            background-color: #0c1480;
+            color: #ffffff;
+            font-size: 25px; /* Restored to original size */
+            padding: 10px 45px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .container button:hover {
+            background: #f5c45b;
+            color: #000;
+        }
+
+        .container form {
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 40px;
+            height: 100%;
+        }
+
+        .login-logo {
+            width: 120px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .container input {
+            background-color: #e1e2e7;
+            border: none;
+            margin: 8px 0;
+            padding: 10px 15px;
+            font-size: 13px;
+            border-radius: 8px;
+            width: 100%;
+            outline: none;
+        }
+
+        .form-container {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            transition: all 0.6s ease-in-out;
+        }
+
+        .sign-in {
+            left: 0;
+            width: 50%;
+            z-index: 2;
+        }
+
+        .toggle-panel {
+            background-color: #f5c45b;
+            color: #ffffff;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 50%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 0 30px;
+            text-align: center;
+            border-radius: 150px 0 0 100px;
+            z-index: 1000;
+            animation: colorChange 10s steps(1) infinite;
+        }
+        
+        .toggle-panel h1 { color: #fff; }
+        .toggle-panel p { color: #eee; margin-top: 10px;}
+
+        @keyframes colorChange {
+            0% 	 { background-color: #f5c45b; }
+            50% 	 { background-color: #0c1480; }
+            100% { background-color: #f5c45b; }
+        }
+
+        .form-container form {
+            position: relative;
+        }
+
+        .fa-user, .fa-lock {
+            position: absolute;
+            left: 50px;
+            font-size: 16px;
+            color: #777;
+        }
+
+        /* Adjusted positions for icons based on logo height */
+        .fa-user {
+            top: 255px; 
+        }
+
+        .fa-lock {
+            top: 308px; 
+        }
+
+        input[placeholder="ID Number"],
+        input[placeholder="Password"] {
+            padding-left: 40px;
+        }
+        
+        .form-error {
+            display: none;
+            background: #fff0f0;
+            color: #b00020;
+            border: 1px solid #f5c6cb;
+            padding: 10px 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .form-error.show { display: block; animation: fadeIn .12s ease; }
+        @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+
+        @media (max-width: 768px) {
+            .container {
+                min-height: 100vh;
+                border-radius: 0;
+            }
+            .sign-in {
+                width: 100%;
+            }
+            .toggle-panel {
+                display: none;
+            }
+        }
